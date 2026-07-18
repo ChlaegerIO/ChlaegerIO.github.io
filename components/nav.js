@@ -176,13 +176,13 @@ if (!document.querySelector('style[data-nav-css]')) {
         max-height: 0;
         overflow: hidden;
         transition: max-height 300ms ease;
-        border-bottom: 2px solid #e2e8f0;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         z-index: 999;
       }
 
       .nav-container.active {
         max-height: 400px;
+        border-bottom: 2px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       }
 
       .nav-list {
