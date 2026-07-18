@@ -355,8 +355,13 @@ body {
 @media (max-width: 768px) {
   .page-wrapper {
     flex-direction: column;
+    align-items: stretch;
     padding: 1rem;
     gap: 1rem;
+  }
+
+  .page-content {
+    width: 100%;
   }
 
   .period-selector {
