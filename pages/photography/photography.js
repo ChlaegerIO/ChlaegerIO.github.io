@@ -1,48 +1,23 @@
-/**
- * Lightbox functionality for the photography gallery
- */
+// Gallery lightbox: click an image to see it large, close with the button, a click or Escape.
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImage');
+  const caption = document.getElementById('lightboxCaption');
+  if (!box) return;
 
-function openLightbox(src, alt) {
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImage = document.getElementById('lightboxImage');
-
-  if (!lightbox || !lightboxImage) return;
-
-  lightboxImage.src = src;
-  lightboxImage.alt = alt;
-  lightbox.classList.add('is-open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-  const lightbox = document.getElementById('lightbox');
-  if (!lightbox) return;
-
-  lightbox.classList.add('is-closing');
-  setTimeout(() => {
-    lightbox.classList.remove('is-open');
-    lightbox.classList.remove('is-closing');
+  const open = (item) => {
+    img.src = item.dataset.full;
+    img.alt = item.dataset.caption;
+    caption.textContent = item.dataset.caption;
+    box.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+  const close = () => {
+    box.classList.remove('is-open');
     document.body.style.overflow = '';
-  }, 300);
-}
+  };
 
-// Close on ESC key
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    const lightbox = document.getElementById('lightbox');
-    if (lightbox && lightbox.classList.contains('is-open')) {
-      closeLightbox();
-    }
-  }
-});
-
-// Close on overlay click or image click
-document.addEventListener('click', (e) => {
-  const lightbox = document.getElementById('lightbox');
-  if (!lightbox) return;
-
-  const lightboxImage = document.getElementById('lightboxImage');
-  if ((e.target === lightbox || e.target === lightboxImage) && lightbox.classList.contains('is-open')) {
-    closeLightbox();
-  }
+  document.querySelectorAll('.gallery__item').forEach(item => item.addEventListener('click', () => open(item)));
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 });

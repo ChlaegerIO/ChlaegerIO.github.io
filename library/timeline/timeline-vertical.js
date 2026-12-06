@@ -15,10 +15,10 @@ export class TimelineVertical {
       locale: "de-CH",
       sortDirection: "desc",
       cardDateFormatter: (item, core) =>
-        core.formatDate(item.date, { year: "numeric", month: "long", day: "numeric" }),
+        core.formatDate(item.date, { year: "numeric", month: "2-digit", day: "2-digit" }),
       linkLabel: "Mehr erfahren",
       linkLabelEN: "Learn more",
-      emptyText: "Noch keine Timeline-Eintraege vorhanden.",
+      emptyText: "Noch keine Einträge vorhanden.",
     };
 
     this.options = { ...defaultOptions, ...options };

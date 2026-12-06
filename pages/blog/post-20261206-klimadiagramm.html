@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html style="font-size: 16px">
+<html lang="de">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta charset="utf-8" />
@@ -7,34 +7,19 @@
   <meta name="description" content="Die Wetterdaten sind zurück, und neu gibt es ein Klimadiagramm von Niederhelfenschwil mit wählbarer Referenzperiode und Tagesrekorden." />
   <title data-de="Neues Klimadiagramm" data-en="New Climate Chart">Neues Klimadiagramm</title>
 
-  <link rel="stylesheet" href="../../library/ui/fonts.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/styles.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/animations.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/buttons.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/sidebar.css" media="screen" />
-  <link rel="stylesheet" href="blog.css" media="screen" />
+  <link rel="stylesheet" href="../../library/ui/theme.css" />
+  <link rel="stylesheet" href="blog.css" />
 
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i|Open+Sans:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i" />
   <link rel="icon" type="image/png" href="../../images/Logo_ohneSchrift.png" />
 
-  <meta name="theme-color" content="#478ac9" />
   <meta property="og:title" content="Neues Klimadiagramm von Niederhelfenschwil" />
   <meta property="og:type" content="article" />
 </head>
 
-<body class="u-body u-xl-mode">
-  <!-- Navigation placeholder (filled by nav.js) -->
+<body>
   <div id="nav-placeholder"></div>
 
-  <!-- Main page wrapper -->
-  <div class="page-wrapper">
-    <!-- Sidebar placeholder (filled by sidebar.js) -->
-    <div id="sidebar-placeholder"></div>
-
-    <!-- Main content -->
-    <main class="page-content">
-      <div class="content-column">
+  <main class="wrap article">
 
         <!-- Blog Header -->
         <section class="blog-header">
@@ -78,40 +63,27 @@
             Das zweite Diagramm zeigt ein einzelnes Jahr Tag für Tag. Jeder Balken reicht vom Tiefst- zum Höchstwert des Tages, dahinter liegen das normale Band und die Rekorde für jeden Kalendertag. Wo das Jahr selbst den Rekord hält, steht ein grosser Punkt. Der Sommer 2022 sticht heraus: an 62 Kalendertagen hält 2022 bis heute den Rekord, der Höchstwert waren 34.4 °C am 19. Juni.
           </p>
 
-          <h2 data-de="Ehrliche Daten" data-en="Honest data">Ehrliche Daten</h2>
+          <h2 data-de="Datenverfügbarkeit" data-en="Data availability">Datenverfügbarkeit</h2>
           <p data-de="Ein Klimadiagramm ist nur so gut wie seine Daten. Deshalb zählen nur Monate, in denen die Station fast lückenlos gemessen hat. Zwei Zeiträume mit defektem Regenmesser sind beim Niederschlag ausgeklammert: Juni bis November 2024, als der Trichter verstopft war, und der Sommer 2025 bis zum Einbau des neuen Regensensors am 13.12.2025. Alle Werte werden jede Nacht automatisch neu berechnet."
              data-en="A climate chart is only as good as its data. That is why only months in which the station measured almost without gaps count. Two periods with a faulty rain gauge are left out of the precipitation: June to November 2024, when the funnel was clogged, and summer 2025 until the new rain sensor was installed on 13.12.2025. All values are recalculated automatically every night.">
             Ein Klimadiagramm ist nur so gut wie seine Daten. Deshalb zählen nur Monate, in denen die Station fast lückenlos gemessen hat. Zwei Zeiträume mit defektem Regenmesser sind beim Niederschlag ausgeklammert: Juni bis November 2024, als der Trichter verstopft war, und der Sommer 2025 bis zum Einbau des neuen Regensensors am 13.12.2025. Alle Werte werden jede Nacht automatisch neu berechnet.
           </p>
 
           <p>
-            <a class="link-btn" href="../weather/weather.html#klima" data-de="Zum Klimadiagramm" data-en="Go to the climate chart">Zum Klimadiagramm</a>
+            <a  href="../weather/weather.html#klima" data-de="Zum Klimadiagramm" data-en="Go to the climate chart">Zum Klimadiagramm</a>
           </p>
         </article>
+  </main>
 
-      </div>
-    </main>
-  </div>
-
-  <!-- Footer -->
-  <footer class="footer-main">
-    <div class="footer-content">
-      <p>
-        © <span id="footer-year">2026</span>
-        <span data-de="Timo Kleger. Alle Rechte vorbehalten." data-en="Timo Kleger. All rights reserved.">Timo Kleger. Alle Rechte vorbehalten.</span>
-      </p>
-    </div>
-  </footer>
+  <div id="footer-placeholder"></div>
 
   <!-- Scripts -->
   <script src="../../components/nav.js" defer></script>
-  <script src="../../components/sidebar.js" defer></script>
   <script src="../../language-toggle.js" defer></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       renderNav('blog', '../../');
-      renderSidebar('../../');
 
       if (typeof applyLanguage === 'function') {
         const savedLang = localStorage.getItem('language') || 'de';

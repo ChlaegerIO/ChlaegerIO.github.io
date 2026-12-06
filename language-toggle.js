@@ -44,16 +44,12 @@ function toggleLanguage() {
 
 // Apply language to all elements with data-de and data-en attributes
 function applyLanguage(language) {
-    // Update language button labels
-    const currentLanguageLabel = document.getElementById('currentLanguage');
-    const currentLanguageMobileLabel = document.getElementById('currentLanguageMobile');
-    
-    if (currentLanguageLabel) {
-        currentLanguageLabel.textContent = translations[language].text;
-    }
-    if (currentLanguageMobileLabel) {
-        currentLanguageMobileLabel.textContent = translations[language].text;
-    }
+    currentLanguage = language;
+
+    // Highlight the active language in the top bar toggle ("DE / EN")
+    document.querySelectorAll('#languageToggle [data-lang]').forEach(span => {
+        span.setAttribute('aria-current', span.dataset.lang === language ? 'true' : 'false');
+    });
     
     // Update all elements with translation attributes
     const elementsToTranslate = document.querySelectorAll('[data-de][data-en]');
@@ -98,13 +94,8 @@ function applyLanguage(language) {
     
     // Update title attributes for tooltips
     const languageToggle = document.getElementById('languageToggle');
-    const languageToggleMobile = document.getElementById('languageToggleMobile');
-    
     if (languageToggle) {
         languageToggle.title = translations[language].title;
-    }
-    if (languageToggleMobile) {
-        languageToggleMobile.title = translations[language].title;
     }
     
     // Update page title if needed

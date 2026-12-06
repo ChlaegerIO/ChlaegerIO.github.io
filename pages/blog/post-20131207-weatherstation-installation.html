@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html style="font-size: 16px">
+<html lang="de">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta charset="utf-8" />
@@ -7,40 +7,25 @@
   <meta name="description" content="Installation meiner Wetterstation: Planung, Montage und Inbetriebnahme der eigenen Messinfrastruktur in Niederhelfenschwil." />
   <title data-de="Installation meiner Wetterstation" data-en="Weather Station Installation">Installation meiner Wetterstation</title>
 
-  <link rel="stylesheet" href="../../library/ui/fonts.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/styles.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/animations.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/buttons.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/sidebar.css" media="screen" />
-  <link rel="stylesheet" href="blog.css" media="screen" />
+  <link rel="stylesheet" href="../../library/ui/theme.css" />
+  <link rel="stylesheet" href="blog.css" />
 
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i|Open+Sans:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i" />
   <link rel="icon" type="image/png" href="../../images/Logo_ohneSchrift.png" />
 
-  <meta name="theme-color" content="#478ac9" />
   <meta property="og:title" content="Installation meiner Wetterstation" />
   <meta property="og:type" content="article" />
 </head>
 
-<body class="u-body u-xl-mode">
-  <!-- Navigation placeholder (filled by nav.js) -->
+<body>
   <div id="nav-placeholder"></div>
 
-  <!-- Main page wrapper -->
-  <div class="page-wrapper">
-    <!-- Sidebar placeholder (filled by sidebar.js) -->
-    <div id="sidebar-placeholder"></div>
-
-    <!-- Main content -->
-    <main class="page-content">
-      <div class="content-column">
+  <main class="wrap article">
 
         <!-- Blog Header -->
         <section class="blog-header">
           <h1 class="blog-title" data-de="Installation meiner Wetterstation" data-en="Weather Station Installation">Installation meiner Wetterstation</h1>
           <p class="blog-intro">
-            Mit diesem Projekt wollte ich die Wetterlage in Niederhelfenschwil praezise und kontinuierlich messen.
+            Mit diesem Projekt wollte ich die Wetterlage in Niederhelfenschwil präzise und kontinuierlich messen.
             Der Aufbau war mein erster grosser Schritt in Richtung eigener Messinfrastruktur.
           </p>
           <p><b>Timo Kleger</b> · 07.12.2013</p>
@@ -55,48 +40,35 @@
           <h2>Ziel der Installation</h2>
           <p>
             Die Station soll Temperatur, Luftfeuchtigkeit, Wind, Niederschlag und Luftdruck erfassen und die Daten
-            fuer Auswertungen sowie den direkten Vergleich mit offiziellen Messstationen bereitstellen.
+            für Auswertungen sowie den direkten Vergleich mit offiziellen Messstationen bereitstellen.
           </p>
 
           <h2>Wichtige Installationsschritte</h2>
           <ol class="steps">
-            <li>Standortanalyse fuer freie Anstroemung und gute Niederschlagsmessung.</li>
+            <li>Standortanalyse für freie Anströmung und gute Niederschlagsmessung.</li>
             <li>Mechanische Montage von Mast, Halterung und Wetterschutzkomponenten.</li>
-            <li>Kalibrierung und Positionierung der Sensoren auf realistische Messhoehen.</li>
-            <li>Verkabelung, Stromversorgung und Netzwerk-Anbindung fuer den Dauerbetrieb.</li>
-            <li>Erste Datenerfassung, Plausibilitaetscheck und Monitoring-Setup.</li>
+            <li>Kalibrierung und Positionierung der Sensoren auf realistische Messhöhen.</li>
+            <li>Verkabelung, Stromversorgung und Netzwerk-Anbindung für den Dauerbetrieb.</li>
+            <li>Erste Datenerfassung, Plausibilitätscheck und Monitoring-Setup.</li>
           </ol>
 
           <h2>Ausblick</h2>
           <p>
-            Als naechstes folgen Software-Erweiterungen fuer bessere Visualisierungen und ein noch genaueres
+            Als nächstes folgen Software-Erweiterungen für bessere Visualisierungen und ein noch genaueres
             Extremwetter-Tracking. Dieser Beitrag bildet den Startpunkt der gesamten Wetterstations-Reihe.
           </p>
         </article>
+  </main>
 
-      </div>
-    </main>
-  </div>
-
-  <!-- Footer -->
-  <footer class="footer-main">
-    <div class="footer-content">
-      <p>
-        © <span id="footer-year">2026</span>
-        <span data-de="Timo Kleger. Alle Rechte vorbehalten." data-en="Timo Kleger. All rights reserved.">Timo Kleger. Alle Rechte vorbehalten.</span>
-      </p>
-    </div>
-  </footer>
+  <div id="footer-placeholder"></div>
 
   <!-- Scripts -->
   <script src="../../components/nav.js" defer></script>
-  <script src="../../components/sidebar.js" defer></script>
   <script src="../../language-toggle.js" defer></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       renderNav('blog', '../../');
-      renderSidebar('../../');
 
       if (typeof applyLanguage === 'function') {
         const savedLang = localStorage.getItem('language') || 'de';

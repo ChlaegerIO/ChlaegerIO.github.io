@@ -1,155 +1,106 @@
 <!DOCTYPE html>
-<html style="font-size: 16px">
+<html lang="de">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta charset="utf-8" />
-  <meta name="keywords" content="Timo Kleger, Elektroingenieur, ETH, 3D Vision, Computer Vision, Embedded Systems" />
-  <meta name="description" content="Timo Kleger - Elektroingenieur mit Fokus auf 3D Vision, Computer Vision und Embedded Systems" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Timo Kleger, Softwareentwickler: MES, Computer Vision, Wetterstation Niederhelfenschwil und Fotografie." />
+  <meta name="keywords" content="Timo Kleger, Softwareentwickler, ETH, 3D Vision, Computer Vision, Wetterstation, Fotografie" />
   <title data-de="Timo Kleger" data-en="Timo Kleger">Timo Kleger</title>
-
-  <link rel="stylesheet" href="library/ui/fonts.css" media="screen" />
-  <link rel="stylesheet" href="library/ui/styles.css" media="screen" />
-  <link rel="stylesheet" href="library/ui/animations.css" media="screen" />
-  <link rel="stylesheet" href="library/ui/buttons.css" media="screen" />
-  <link rel="stylesheet" href="library/ui/sidebar.css" media="screen" />
-  <link rel="stylesheet" href="library/timeline/timeline-core.css" media="screen" />
-  <link rel="stylesheet" href="library/timeline/timeline-vertical.css" media="screen" />
-  <link rel="stylesheet" href="index.css" media="screen" />
-
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i|Open+Sans:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i" />
   <link rel="icon" type="image/png" href="images/Logo_ohneSchrift.png" />
-
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "Person",
-      "name": "Timo Kleger",
-      "jobTitle": "Electrical Engineer",
-      "image": "images/Ich1.jpeg",
-      "url": "https://timokleger.com"
-    }
-  </script>
-  <meta name="theme-color" content="#478ac9" />
+  <link rel="stylesheet" href="library/ui/theme.css" />
+  <link rel="stylesheet" href="library/timeline/timeline-core.css" />
+  <link rel="stylesheet" href="library/timeline/timeline-vertical.css" />
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
   <meta property="og:title" content="Timo Kleger" />
   <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+    { "@context": "http://schema.org", "@type": "Person", "name": "Timo Kleger", "jobTitle": "Software Engineer",
+      "image": "https://timokleger.com/images/Ich1.jpeg", "url": "https://timokleger.com" }
+  </script>
 </head>
 
-<body class="u-body u-xl-mode">
-  <!-- Navigation placeholder (filled by nav.js) -->
+<body>
   <div id="nav-placeholder"></div>
 
-  <!-- Main page wrapper -->
-  <div class="page-wrapper">
-    <!-- Sidebar placeholder (filled by sidebar.js) -->
-    <div id="sidebar-placeholder"></div>
-
-    <!-- Main content -->
-    <main class="page-content">
-      <div class="content-column">
-
-        <!-- About Me Section -->
-        <section class="section-block">
-          <h2 class="page-title" data-de="Über mich" data-en="About Me">Über mich</h2>
-          <p class="section-intro"
-             data-de="Ich bin ein Softwareentwickler bei <a href='https://www.acs-solution.ch/' target='_blank' rel='noopener noreferrer' class='link-btn'>ICS / ACS</a> für Manufacturing Execution System (MES) und Leitsystemen. Mein BSc und MSc habe ich an der ETH Zürich erfolgreich abgeschlossen.
-             Und mich dabei in Machine Learning vertieft. Zum Beispiel mit meiner Masterarbeit im Bereich 3D Computer Vision <i>SeasonScapes: Learning Large-scale Re-lightable 3D Landscapes with Seasonal Variation from Sparse Webcams</i>.
-             Zudem war ich als Fokusstudent beim <a href='https://cellsius.aero/e-sling' target='_blank' rel='noopener noreferrer' class='link-btn'> e-Sling</a>, heute Cellsius, dabei und habe eines der ersten elektrischen Flugzeuge mitentwickelt."
-             data-en="I am a software developer at <a href='https://www.acs-solution.ch/' target='_blank' rel='noopener noreferrer' class='link-btn'>ICS / ACS</a>, working on Manufacturing Execution Systems (MES) and control systems. I successfully completed my BSc and MSc at ETH Zurich, where I specialized in Machine Learning — for example with my master's thesis in the field of 3D Computer Vision, <i>SeasonScapes: Learning Large-scale Re-lightable 3D Landscapes with Seasonal Variation from Sparse Webcams</i>. I was also a focus student at <a href='https://cellsius.aero/e-sling' target='_blank' rel='noopener noreferrer' class='link-btn'>e-Sling</a>, today Cellsius, and helped develop one of the first electric aircraft.">
-            Ich bin ein Softwareentwickler bei <a href="https://www.acs-solution.ch/" target="_blank" rel="noopener noreferrer" class="link-btn">ICS / ACS</a> für Manufacturing Execution System (MES) und Leitsystemen. Mein BSc und MSc habe ich an der ETH Zürich erfolgreich abgeschlossen. Und mich dabei in Machine Learning vertieft. Zum Beispiel mit meiner Masterarbeit im Bereich 3D Computer Vision <i>SeasonScapes: Learning Large-scale Re-lightable 3D Landscapes with Seasonal Variation from Sparse Webcams</i>. Zudem war ich als Fokusstudent beim <a href="https://cellsius.aero/e-sling" target="_blank" rel="noopener noreferrer" class="link-btn">e-Sling</a>, heute Cellsius, dabei und habe eines der ersten elektrischen Flugzeuge mitentwickelt.
-          </p>
-        </section>
-
-        <!-- Focus Areas Section -->
-        <section class="section-block">
-          <h3 class="focus-title" data-de="Schwerpunkte" data-en="Focus Areas">Schwerpunkte</h3>
-          <ul class="focus-list">
-            <li data-de="Computer Vision" data-en="Computer Vision">Computer Vision</li>
-            <li data-de="3D Computer Vision" data-en="3D Computer Vision">3D Computer Vision</li>
-            <li data-de="Big Data" data-en="Big Data">Big Data</li>
-            <li data-de="Eingebettete Systeme" data-en="Embedded Systems">Eingebettete Systeme</li>
-          </ul>
-        </section>
-
-        <!-- Hobbies Section -->
-        <section class="section-block hobbies-section">
-          <p class="hobbies-text"
-             data-de="Seit meiner Kindheit bin ich fasziniert von der Dynamik der Atmosphäre und der Natur, welche ich fotografisch festhalte."
-             data-en="Since my childhood, I have been fascinated by the dynamics of the atmosphere and nature, which I capture photographically.">
-            Seit meiner Kindheit bin ich fasziniert von der Dynamik der Atmosphäre und der Natur, welche ich fotografisch festhalte.
-          </p>
-        </section>
-
-        <!-- Featured Gallery Image -->
-        <section class="section-block photo-section">
-          <div class="photo-container">
-            <img src="images/index_wide.JPEG" alt="Landschaftsfotografie" class="photo-card" />
-            <div class="photo-link-text">
-              <a href="pages/photography/photography.html" class="photo-link"
-                 data-de="Mehr Bilder" data-en="More Photos">
-                Mehr Bilder
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- Weather Station Section -->
-        <section class="section-block">
-          <h3 class="weather-title" data-de="Wetterstation Niederhelfenschwil" data-en="Weather Station Niederhelfenschwil">
-            Wetterstation Niederhelfenschwil
-          </h3>
-          <p class="weather-intro"
-             data-de="Meine automatisierte Wetterstation auf 585 m Höhe erfasst kontinuierlich das aktuelle Wetter von Niederhelfenschwil."
-             data-en="My automated weather station at 585 m altitude continuously records the current weather in Niederhelfenschwil.">
-            Meine automatisierte Wetterstation auf 585 m Höhe erfasst kontinuierlich das aktuelle Wetter von Niederhelfenschwil.
-          </p>
-          <a href="pages/weather/weather.html" class="btn btn-primary"
-             data-de="Zu den Wetterdaten" data-en="View Weather Data">
-            Zu den Wetterdaten
-          </a>
-        </section>
-
-        <!-- Projects & Blog Timeline -->
-        <section class="section-block timeline-section">
-          <h3 class="timeline-title" data-de="Projekte & Blog" data-en="Projects & Blog">Projekte & Blog</h3>
-          <div class="timeline-wrapper">
-            <div class="timeline-vertical" id="projectsTimeline" role="region" aria-label="Projects timeline">
-              <!-- Timeline items will be loaded by timeline-vertical.js -->
-            </div>
-          </div>
-        </section>
-
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><b>●</b> <span data-de="St. Gallen, Schweiz" data-en="St. Gallen, Switzerland">St. Gallen, Schweiz</span></div>
+        <h1>Timo Kleger</h1>
+        <p class="lead" data-de="Softwareentwickler. Fasziniert von der Atmosphäre, der Natur und davon, beides zu messen und festzuhalten."
+           data-en="Software engineer. Fascinated by the atmosphere and nature, and by measuring and capturing both.">Softwareentwickler. Fasziniert von der Atmosphäre, der Natur und davon, beides zu messen und festzuhalten.</p>
+        <div class="toolbar" style="margin-top:28px">
+          <a class="btn btn--primary" href="pages/weather/weather.html"><span data-de="Wetterdaten" data-en="Weather data">Wetterdaten</span> <span class="arrow">→</span></a>
+          <a class="btn" href="pages/cv/cv.html" data-de="Lebenslauf" data-en="CV">Lebenslauf</a>
+          <a class="btn btn--ghost" href="https://github.com/ChlaegerIO" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
       </div>
-    </main>
-  </div>
+      <img class="hero__photo" src="images/Ich1.jpeg" alt="Timo Kleger" />
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer-main">
-    <div class="footer-content">
-      <p>
-        © <span id="footer-year">2026</span>
-        <span data-de="Timo Kleger. Alle Rechte vorbehalten." data-en="Timo Kleger. All rights reserved.">Timo Kleger. Alle Rechte vorbehalten.</span>
-      </p>
-    </div>
-  </footer>
+    <section class="section grid-2">
+      <div>
+        <div class="eyebrow"><b>01</b> <span data-de="Über mich" data-en="About">Über mich</span></div>
+        <p data-de="Ich bin Softwareentwickler bei <a href='https://www.acs-solution.ch/' target='_blank' rel='noopener noreferrer'>ICS / ACS</a> und arbeite an Manufacturing Execution Systems (MES) und Leitsystemen. Meinen BSc und MSc habe ich an der ETH Zürich abgeschlossen und mich dabei in Machine Learning vertieft, zum Beispiel mit meiner Masterarbeit in 3D Computer Vision, <i>SeasonScapes</i>. Als Fokusstudent beim <a href='https://cellsius.aero/e-sling' target='_blank' rel='noopener noreferrer'>e-Sling</a>, heute Cellsius, habe ich eines der ersten elektrischen Flugzeuge mitentwickelt." data-en="I am a software developer at <a href='https://www.acs-solution.ch/' target='_blank' rel='noopener noreferrer'>ICS / ACS</a>, working on Manufacturing Execution Systems (MES) and control systems. I completed my BSc and MSc at ETH Zurich, specialising in Machine Learning, for example with my master's thesis in 3D Computer Vision, <i>SeasonScapes</i>. As a focus student at <a href='https://cellsius.aero/e-sling' target='_blank' rel='noopener noreferrer'>e-Sling</a>, today Cellsius, I helped develop one of the first electric aircraft.">Ich bin Softwareentwickler bei <a href="https://www.acs-solution.ch/" target="_blank" rel="noopener noreferrer">ICS / ACS</a> und arbeite an Manufacturing Execution Systems (MES) und Leitsystemen. Meinen BSc und MSc habe ich an der ETH Zürich abgeschlossen und mich dabei in Machine Learning vertieft, zum Beispiel mit meiner Masterarbeit in 3D Computer Vision, <i>SeasonScapes</i>. Als Fokusstudent beim <a href="https://cellsius.aero/e-sling" target="_blank" rel="noopener noreferrer">e-Sling</a>, heute Cellsius, habe ich eines der ersten elektrischen Flugzeuge mitentwickelt.</p>
+      </div>
+      <div>
+        <div class="eyebrow"><b>02</b> <span data-de="Schwerpunkte" data-en="Focus">Schwerpunkte</span></div>
+        <dl class="specs">
+          <dt data-de="Beruf" data-en="Work">Beruf</dt><dd data-de="MES und Leitsysteme" data-en="MES and control systems">MES und Leitsysteme</dd>
+          <dt data-de="Studium" data-en="Studies">Studium</dt><dd data-de="BSc und MSc, ETH Zürich" data-en="BSc and MSc, ETH Zurich">BSc und MSc, ETH Zürich</dd>
+          <dt data-de="Themen" data-en="Topics">Themen</dt><dd data-de="Computer Vision, 3D Vision, Big Data, eingebettete Systeme" data-en="Computer vision, 3D vision, big data, embedded systems">Computer Vision, 3D Vision, Big Data, eingebettete Systeme</dd>
+          <dt data-de="Freizeit" data-en="Spare time">Freizeit</dt><dd data-de="Wetter, Natur- und Landschaftsfotografie" data-en="Weather, nature and landscape photography">Wetter, Natur- und Landschaftsfotografie</dd>
+        </dl>
+      </div>
+    </section>
 
-  <!-- Scripts -->
-  <script src="components/nav.js" defer></script>
-  <script src="components/sidebar.js" defer></script>
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><b>03</b> <span data-de="Wetterstation" data-en="Weather station">Wetterstation</span></div>
+          <h2>Niederhelfenschwil</h2>
+          <p class="muted" data-de="Meine Wetterstation auf 585 m ü. M. misst seit dem 07.12.2013 laufend Temperatur, Feuchte, Wind, Niederschlag und Luftdruck."
+             data-en="Since 7 December 2013 my weather station at 585 m a.s.l. has continuously measured temperature, humidity, wind, precipitation and pressure.">Meine Wetterstation auf 585 m ü. M. misst seit dem 07.12.2013 laufend Temperatur, Feuchte, Wind, Niederschlag und Luftdruck.</p>
+        </div>
+        <a class="btn" href="pages/weather/weather.html"><span data-de="Zu den Wetterdaten" data-en="View weather data">Zu den Wetterdaten</span> <span class="arrow">→</span></a>
+      </div>
+      <a href="pages/weather/weather.html#klima" class="chart-frame" style="display:block">
+        <img src="images/klimadiagramm-2014-2025.png" alt="Klimadiagramm Niederhelfenschwil 2014 bis 2025" loading="lazy" />
+        <span class="chart-frame__caption"><span data-de="Klimadiagramm Niederhelfenschwil" data-en="Climate chart Niederhelfenschwil">Klimadiagramm Niederhelfenschwil</span><span class="num">2014–2025</span></span>
+      </a>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><b>04</b> <span data-de="Fotografie" data-en="Photography">Fotografie</span></div>
+          <h2 data-de="Landschaften" data-en="Landscapes">Landschaften</h2>
+        </div>
+        <a class="btn" href="pages/photography/photography.html"><span data-de="Mehr Bilder" data-en="More photos">Mehr Bilder</span> <span class="arrow">→</span></a>
+      </div>
+      <figure class="figure-wide">
+        <img src="images/index_wide.JPEG" alt="Landschaftsfotografie" loading="lazy" />
+      </figure>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow"><b>05</b> <span data-de="Projekte und Blog" data-en="Projects and blog">Projekte und Blog</span></div>
+      <h2 style="margin-bottom:24px" data-de="Neueste Beiträge" data-en="Latest posts">Neueste Beiträge</h2>
+      <div class="timeline-vertical" id="projectsTimeline" role="region" aria-label="Projects timeline"></div>
+    </section>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
   <script src="language-toggle.js" defer></script>
-
+  <script src="components/nav.js" defer></script>
   <script type="module">
-    // timeline-vertical.js is an ES module: it must be imported here, not loaded
-    // as a classic <script> tag (that throws a syntax error on import/export and
-    // never defines TimelineVertical).
     import { TimelineVertical } from './library/timeline/timeline-vertical.js';
 
-    // Initialize nav and sidebar
     document.addEventListener('DOMContentLoaded', () => {
       renderNav('home', '');
-      renderSidebar('');
 
-      // Timeline data
       const blogTimelineData = [
         {
           id: 'blog-klimadiagramm',
@@ -187,21 +138,11 @@
         }
       ];
 
-      // Create timeline (TimelineVertical is now imported at the top of this module)
       const timelineContainer = document.getElementById('projectsTimeline');
       if (timelineContainer) {
-        new TimelineVertical(timelineContainer, {
-          items: blogTimelineData,
-          locale: 'de-CH',
-          sortDirection: 'desc'
-        });
-
-        // The timeline is built after language-toggle.js already ran on
-        // DOMContentLoaded, so re-apply the saved language to translate the
-        // freshly created card text (data-de/data-en).
-        if (typeof applyLanguage === 'function') {
-          applyLanguage(localStorage.getItem('language') || 'de');
-        }
+        new TimelineVertical(timelineContainer, { items: blogTimelineData, locale: 'de-CH', sortDirection: 'desc' });
+        // the cards are built after language-toggle.js ran, so translate them again
+        if (typeof applyLanguage === 'function') applyLanguage(localStorage.getItem('language') || 'de');
       }
     });
   </script>

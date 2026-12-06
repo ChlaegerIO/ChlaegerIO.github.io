@@ -11,11 +11,14 @@ const YEAR_DASHBOARD = GRAFANA + '120959cadac343e99d461146c42c4da8';     // "Kli
 const WEATHER_PERIODS = { day: 'now-24h', week: 'now-7d', month: 'now-30d', year: 'now-1y' };
 const CLIMATE_FIRST_YEAR = 2014;  // first complete year of the station (installed 07.12.2013)
 
+// the dashboards follow the site's light/dark mode
+const THEME = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
 function setWeatherPeriod(period) {
   const frame = document.getElementById('weatherDashboard');
   if (!frame) return;
   const from = WEATHER_PERIODS[period] || WEATHER_PERIODS.week;
-  frame.src = `${WEATHER_DASHBOARD}?from=${from}&to=now&timezone=browser&theme=light`;
+  frame.src = `${WEATHER_DASHBOARD}?from=${from}&to=now&timezone=browser&theme=${THEME}`;
 }
 
 // Reference period from the start of year `from` to the end of year `to` (UTC, only complete
@@ -26,14 +29,14 @@ function setClimatePeriod(from, to) {
   if (from > to) [from, to] = [to, from];
   const start = Date.UTC(from, 0, 1);
   const end = to >= new Date().getFullYear() ? Date.now() : Date.UTC(to + 1, 0, 1);
-  frame.src = `${CLIMATE_DASHBOARD}?from=${start}&to=${end}&timezone=utc&theme=light`;
+  frame.src = `${CLIMATE_DASHBOARD}?from=${start}&to=${end}&timezone=utc&theme=${THEME}`;
 }
 
 // The year dashboard uses its time range as the selected year.
 function setClimateYear(year) {
   const frame = document.getElementById('climateYearDashboard');
   if (!frame) return;
-  frame.src = `${YEAR_DASHBOARD}?from=${Date.UTC(year, 0, 1)}&to=${Date.UTC(year + 1, 0, 1)}&timezone=utc&theme=light`;
+  frame.src = `${YEAR_DASHBOARD}?from=${Date.UTC(year, 0, 1)}&to=${Date.UTC(year + 1, 0, 1)}&timezone=utc&theme=${THEME}`;
 }
 
 function initClimateSelectors() {

@@ -1,163 +1,113 @@
 <!DOCTYPE html>
-<html style="font-size: 16px">
+<html lang="de">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta charset="utf-8" />
-  <meta name="keywords" content="Wetter, Wetterstation, Niederhelfenschwil" />
-  <meta name="description" content="Wetterstation Niederhelfenschwil - Aktuelle Wetterdaten und Messungen" />
-  <title data-de="Wetter" data-en="Weather">Wetter</title>
-
-  <link rel="stylesheet" href="../../library/ui/fonts.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/styles.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/animations.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/buttons.css" media="screen" />
-  <link rel="stylesheet" href="../../library/ui/sidebar.css" media="screen" />
-  <link rel="stylesheet" href="../../library/timeline/timeline-core.css" media="screen" />
-  <link rel="stylesheet" href="../../library/timeline/timeline-horizontal.css" media="screen" />
-  <link rel="stylesheet" href="weather.css" media="screen" />
-
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i|Open+Sans:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Wetterstation Niederhelfenschwil: aktuelle Messwerte, Klimadiagramm und Jahresvergleich." />
+  <meta name="keywords" content="Wetter, Wetterstation, Niederhelfenschwil, Klimadiagramm" />
+  <title data-de="Wetter · Timo Kleger" data-en="Weather · Timo Kleger">Wetter · Timo Kleger</title>
   <link rel="icon" type="image/png" href="../../images/Logo_ohneSchrift.png" />
-
-  <meta name="theme-color" content="#478ac9" />
-  <meta property="og:title" content="Weather" />
+  <link rel="stylesheet" href="../../library/ui/theme.css" />
+  <link rel="stylesheet" href="../../library/timeline/timeline-core.css" />
+  <link rel="stylesheet" href="../../library/timeline/timeline-horizontal.css" />
+  <link rel="stylesheet" href="weather.css" />
+  <meta property="og:title" content="Wetter Niederhelfenschwil" />
   <meta property="og:type" content="website" />
 </head>
 
-<body class="u-body u-xl-mode">
-  <!-- Navigation placeholder (filled by nav.js) -->
+<body>
   <div id="nav-placeholder"></div>
 
-  <!-- Main page wrapper -->
-  <div class="page-wrapper">
-    <!-- Sidebar placeholder (filled by sidebar.js) -->
-    <div id="sidebar-placeholder"></div>
+  <main class="wrap">
+    <header class="page-head">
+      <div class="eyebrow"><b>●</b> <span data-de="Wetterstation" data-en="Weather station">Wetterstation</span> · <span class="num">585 m</span></div>
+      <h1 data-de="Wetter Niederhelfenschwil" data-en="Weather Niederhelfenschwil">Wetter Niederhelfenschwil</h1>
+      <p class="lead" data-de="Messwerte meiner Wetterstation seit dem 07.12.2013: aktuell, als Klimadiagramm und im Vergleich einzelner Jahre."
+         data-en="Measurements from my weather station since 7 December 2013: current values, a climate chart and single years compared.">Messwerte meiner Wetterstation seit dem 07.12.2013: aktuell, als Klimadiagramm und im Vergleich einzelner Jahre.</p>
+    </header>
 
-    <!-- Main content -->
-    <main class="page-content">
-      <div class="content-column">
+    <section class="section" id="aktuell">
+      <div class="eyebrow"><b>01</b> <span data-de="Aktuell" data-en="Current">Aktuell</span></div>
+      <h2 data-de="Aktuelle Messwerte" data-en="Current measurements">Aktuelle Messwerte</h2>
+      <div class="toolbar">
+        <div class="segmented" role="radiogroup" aria-label="Zeitraum">
+          <label><input type="radio" name="period" value="day" /><span data-de="Tag" data-en="Day">Tag</span></label>
+          <label><input type="radio" name="period" value="week" checked /><span data-de="Woche" data-en="Week">Woche</span></label>
+          <label><input type="radio" name="period" value="month" /><span data-de="Monat" data-en="Month">Monat</span></label>
+          <label><input type="radio" name="period" value="year" /><span data-de="Jahr" data-en="Year">Jahr</span></label>
+        </div>
+      </div>
+      <div class="chart-frame">
+        <iframe class="grafana-iframe grafana-iframe--weather" id="weatherDashboard"
+                title="Wetterdaten Niederhelfenschwil" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </section>
 
-        <!-- Title Section -->
-        <section class="weather-title-section">
-          <h1 class="weather-title" data-de="Wetter <span>Niederhelfenschwil</span>" data-en="Weather <span>Niederhelfenschwil</span>">
-            Wetter <span>Niederhelfenschwil</span>
-          </h1>
-        </section>
-
-        <!-- Current weather (Grafana shared dashboard) -->
-        <section class="measurements-section">
-          <h2 class="section-heading" data-de="Aktuelle Messwerte" data-en="Current Measurements">Aktuelle Messwerte</h2>
-
-          <div class="period-selector" role="radiogroup" aria-label="Zeitraum">
-            <label class="period-option">
-              <input type="radio" name="period" value="day" />
-              <span data-de="Tag" data-en="Day">Tag</span>
-            </label>
-            <label class="period-option">
-              <input type="radio" name="period" value="week" checked />
-              <span data-de="Woche" data-en="Week">Woche</span>
-            </label>
-            <label class="period-option">
-              <input type="radio" name="period" value="month" />
-              <span data-de="Monat" data-en="Month">Monat</span>
-            </label>
-            <label class="period-option">
-              <input type="radio" name="period" value="year" />
-              <span data-de="Jahr" data-en="Year">Jahr</span>
-            </label>
-          </div>
-
-          <iframe class="grafana-iframe grafana-iframe--weather" id="weatherDashboard"
-                  title="Wetterdaten Niederhelfenschwil" loading="lazy"
-                  referrerpolicy="no-referrer"></iframe>
-        </section>
-
-        <!-- Climate diagram (Grafana shared dashboard) -->
-        <section class="measurements-section" id="klima">
-          <h2 class="section-heading" data-de="Klimadiagramm Niederhelfenschwil" data-en="Climate Chart Niederhelfenschwil">Klimadiagramm Niederhelfenschwil</h2>
-          <p class="section-intro"
+    <section class="section" id="klima">
+      <div class="eyebrow"><b>02</b> <span data-de="Klima" data-en="Climate">Klima</span></div>
+      <h2 data-de="Klimadiagramm Niederhelfenschwil" data-en="Climate chart Niederhelfenschwil">Klimadiagramm Niederhelfenschwil</h2>
+      <p class="muted"
              data-de="Mittlere Temperatur und Niederschlag pro Monat über eine wählbare Referenzperiode. Das Band zeigt das mittlere Tagesminimum und Tagesmaximum, die Kreise und Striche die letzten zwölf Monate. Es zählen nur vollständig gemessene Monate. Zeiten mit defektem Regenmesser (Juni bis November 2024 und Sommer bis 13.12.2025) sind beim Niederschlag ausgeklammert."
              data-en="Mean temperature and precipitation per month over a selectable reference period. The band shows the mean daily minimum and maximum, the circles and dashes the last twelve months. Only fully measured months count. Periods with a faulty rain gauge (June to November 2024 and summer until 13.12.2025) are left out of the precipitation.">
             Mittlere Temperatur und Niederschlag pro Monat über eine wählbare Referenzperiode. Das Band zeigt das mittlere Tagesminimum und Tagesmaximum, die Kreise und Striche die letzten zwölf Monate. Es zählen nur vollständig gemessene Monate. Zeiten mit defektem Regenmesser (Juni bis November 2024 und Sommer bis 13.12.2025) sind beim Niederschlag ausgeklammert.
           </p>
-
-          <div class="period-selector climate-period">
-            <label class="climate-field">
-              <span data-de="Von" data-en="From">Von</span>
-              <select id="climateFrom"></select>
-            </label>
-            <label class="climate-field">
-              <span data-de="Bis" data-en="To">Bis</span>
-              <select id="climateTo"></select>
-            </label>
-            <button type="button" class="btn btn-ghost period-apply" id="climateAll"
-                    data-de="Ganze Messreihe" data-en="Full record">Ganze Messreihe</button>
-          </div>
-          <p class="climate-note"
+      <div class="toolbar">
+        <label class="field"><span data-de="Von" data-en="From">Von</span> <select class="select" id="climateFrom"></select></label>
+        <label class="field"><span data-de="Bis" data-en="To">Bis</span> <select class="select" id="climateTo"></select></label>
+        <button type="button" class="btn btn--ghost" id="climateAll" data-de="Ganze Messreihe" data-en="Full record">Ganze Messreihe</button>
+      </div>
+      <div class="chart-frame">
+        <iframe class="grafana-iframe grafana-iframe--climate" id="climateDashboard"
+                title="Klimadiagramm Niederhelfenschwil" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <p class="small"
              data-de="Die Station misst seit Dezember 2013. Klassische 30-jährige Normperioden (z. B. 1991–2020) sind deshalb noch nicht möglich, die Referenzperiode ist vorerst die ganze Messreihe."
              data-en="The station has been measuring since December 2013, so classic 30-year normal periods (e.g. 1991–2020) are not possible yet. For now the reference period is the full record.">
             Die Station misst seit Dezember 2013. Klassische 30-jährige Normperioden (z. B. 1991–2020) sind deshalb noch nicht möglich, die Referenzperiode ist vorerst die ganze Messreihe.
           </p>
+    </section>
 
-          <iframe class="grafana-iframe grafana-iframe--climate" id="climateDashboard"
-                  title="Klimadiagramm Niederhelfenschwil" loading="lazy"
-                  referrerpolicy="no-referrer"></iframe>
+    <section class="section" id="jahr">
+      <div class="eyebrow"><b>03</b> <span data-de="Jahresvergleich" data-en="Year comparison">Jahresvergleich</span></div>
+      <h2 data-de="Ein Jahr im Vergleich" data-en="One year compared">Ein Jahr im Vergleich</h2>
+      <p class="muted" data-de="Jeder Balken reicht vom Tiefst- zum Höchstwert eines Tages und ist nach Temperatur eingefärbt, von blau (kalt) bis rot (heiss). Das graue Band zeigt die normalen Werte, die kleinen Punkte die Rekorde pro Kalendertag seit 2014. Grosse Punkte markieren Tage, an denen das gewählte Jahr den Rekord hält." data-en="Each bar runs from the lowest to the highest temperature of a day and is coloured by temperature, from blue (cold) to red (hot). The grey band shows the normal values, the small dots the records per calendar day since 2014. Large dots mark days on which the selected year holds the record.">Jeder Balken reicht vom Tiefst- zum Höchstwert eines Tages und ist nach Temperatur eingefärbt, von blau (kalt) bis rot (heiss). Das graue Band zeigt die normalen Werte, die kleinen Punkte die Rekorde pro Kalendertag seit 2014. Grosse Punkte markieren Tage, an denen das gewählte Jahr den Rekord hält.</p>
+      <div class="toolbar">
+        <label class="field"><span data-de="Jahr" data-en="Year">Jahr</span> <select class="select" id="climateYear"></select></label>
+      </div>
+      <div class="chart-frame">
+        <iframe class="grafana-iframe grafana-iframe--year" id="climateYearDashboard"
+                title="Klima Jahresverlauf Niederhelfenschwil" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </section>
 
-          <h3 class="sub-heading" data-de="Ein Jahr im Vergleich" data-en="One year compared">Ein Jahr im Vergleich</h3>
-          <p class="section-intro"
-             data-de="Jeder Balken reicht vom Tiefst- zum Höchstwert eines Tages. Das dunkle Band zeigt die normalen Werte, die Punkte die Rekorde pro Kalendertag seit 2014. Grosse Punkte markieren Tage, an denen das gewählte Jahr den Rekord hält."
-             data-en="Each bar runs from the lowest to the highest temperature of a day. The dark band shows the normal values, the dots the records per calendar day since 2014. Large dots mark days on which the selected year holds the record.">
-            Jeder Balken reicht vom Tiefst- zum Höchstwert eines Tages. Das dunkle Band zeigt die normalen Werte, die Punkte die Rekorde pro Kalendertag seit 2014. Grosse Punkte markieren Tage, an denen das gewählte Jahr den Rekord hält.
-          </p>
-          <div class="period-selector climate-period">
-            <label class="climate-field">
-              <span data-de="Jahr" data-en="Year">Jahr</span>
-              <select id="climateYear"></select>
-            </label>
-          </div>
-          <iframe class="grafana-iframe grafana-iframe--year" id="climateYearDashboard"
-                  title="Klima Jahresverlauf Niederhelfenschwil" loading="lazy"
-                  referrerpolicy="no-referrer"></iframe>
-        </section>
+    <section class="section">
+      <div class="eyebrow"><b>04</b> <span data-de="Station" data-en="Station">Station</span></div>
+      <h2 data-de="Meilensteine der Wetterstation" data-en="Weather station milestones">Meilensteine der Wetterstation</h2>
+      <p class="muted" style="margin-bottom:20px" data-de="Ausbauschritte, Sensorwechsel und Ausfälle der Station in Niederhelfenschwil."
+         data-en="Upgrades, sensor changes and outages of the Niederhelfenschwil station.">Ausbauschritte, Sensorwechsel und Ausfälle der Station in Niederhelfenschwil.</p>
+      <div id="stationTimeline" aria-live="polite"></div>
+    </section>
 
-        <!-- Weather Station Timeline -->
-        <section class="timeline-section">
-          <div class="weather-timeline__intro">
-            <h2 class="section-heading" data-de="Meilensteine der Wetterstation" data-en="Weather Station Milestones">
-              Meilensteine der Wetterstation
-            </h2>
-            <p data-de="Eine Zeitleiste mit wichtigen Ausbauschritten, Sensorwechseln und Softwareupdates der Station in Niederhelfenschwil."
-               data-en="A quick timeline covering key upgrades, sensor swaps, and software improvements for the Niederhelfenschwil station.">
-              Eine Zeitleiste mit wichtigen Ausbauschritten, Sensorwechseln und Softwareupdates der Station in Niederhelfenschwil.
-            </p>
-          </div>
-          <div id="stationTimeline" class="weather-timeline__track" aria-live="polite"></div>
-        </section>
-
-        <!-- Station Setup Information -->
-        <section class="station-info-section">
-          <h2 class="section-heading" data-de="Hintergrundinformationen zur Wetterstation" data-en="Background Information About The Weather Station">
-            Hintergrundinformationen zur Wetterstation
-          </h2>
-
-          <div class="station-setup-grid">
-            <article class="station-setup-card station-setup-card--old">
+    <section class="section">
+      <div class="eyebrow"><b>05</b> Setup</div>
+      <h2 style="margin-bottom:20px" data-de="Hintergrund zur Wetterstation" data-en="About the weather station">Hintergrund zur Wetterstation</h2>
+      <div class="grid-2">
+            <article class="card">
               <h3 data-de="Altes Setup" data-en="Old Setup">Altes Setup</h3>
               <ul>
                 <li data-de="Messstandort auf dem Dach" data-en="Measurement location on the roof">Messstandort auf dem Dach</li>
-                <li data-de="Gesamthoehe 8.5 m über Boden" data-en="Total height 8.5 m above ground">Gesamthoehe 8.5 m über Boden</li>
+                <li data-de="Gesamthöhe 8.5 m über Boden" data-en="Total height 8.5 m above ground">Gesamthöhe 8.5 m über Boden</li>
                 <li data-de="Station stand 1.5 m über dem Dachrand" data-en="Station stood 1.5 m above the roof edge">Station stand 1.5 m über dem Dachrand</li>
                 <li data-de="Temperaturfühler auf der dachabgewandten Seite" data-en="Temperature sensor mounted on the roof-facing-away side">Temperaturfühler auf der dachabgewandten Seite</li>
                 <li data-de="Datenaktualisierung alle 10 Minuten" data-en="Data updated every 10 minutes">Datenaktualisierung alle 10 Minuten</li>
               </ul>
             </article>
 
-            <article class="station-setup-card station-setup-card--new">
+            <article class="card">
               <h3 data-de="Neues Setup" data-en="New Setup">Neues Setup</h3>
               <ul>
                 <li data-de="Regen und Temperatur Messung im Garten" data-en="Rain and temperature measurement in the garden">Regen und Temperatur Messung im Garten</li>
-                <li data-de="Neue allgemeine Messhoehe 2 m" data-en="New general measurement height 2 m">Neue allgemeine Messhoehe 2 m</li>
+                <li data-de="Neue allgemeine Messhöhe 2 m" data-en="New general measurement height 2 m">Neue allgemeine Messhöhe 2 m</li>
                 <li data-de="Windmessung weiterhin auf 8.5 m über Boden" data-en="Wind measurement remains 8.5 m above ground">Windmessung weiterhin auf 8.5 m über Boden</li>
                 <li data-de="Bessere Vergleichbarkeit mit genormten Wetterstationen" data-en="Better comparability with standardized weather stations">Bessere Vergleichbarkeit mit genormten Wetterstationen</li>
                 <li data-de="Datenaktualisierung alle 10 Minuten" data-en="Data updated every 10 minutes">Datenaktualisierung alle 10 Minuten</li>
@@ -165,50 +115,23 @@
             </article>
           </div>
 
-          <figure class="station-setup-figure">
-            <div class="station-setup-images">
-              <div class="station-setup-image-item">
-                <img class="station-image" src="../../images/Wetterstation1.jpg" alt="Altes Setup der Wetterstation" />
-              </div>
-              <div class="station-setup-image-item">
-                <img class="station-image" src="../../images/newWeatherStationLocation.jpeg" alt="Neues Setup der Wetterstation" />
-              </div>
-            </div>
+          <figure class="grid-2 station-photos">
+              <img src="../../images/Wetterstation1.jpg" alt="Altes Setup der Wetterstation" loading="lazy" />
+              <img src="../../images/newWeatherStationLocation.jpeg" alt="Neues Setup der Wetterstation" loading="lazy" />
           </figure>
-        </section>
+      <p class="small" style="margin-top:24px" data-de="Alle Bilder sind Eigentum von Timo Kleger und dürfen nicht ohne Erlaubnis verwendet werden."
+         data-en="All images are the property of Timo Kleger and may not be used without permission.">Alle Bilder sind Eigentum von Timo Kleger und dürfen nicht ohne Erlaubnis verwendet werden.</p>
+    </section>
+  </main>
 
-      </div>
-    </main>
-  </div>
+  <div id="footer-placeholder"></div>
 
-  <!-- Footer -->
-  <footer class="footer-main">
-    <div class="footer-content">
-      <p data-de="Alle Bilder sind Eigentum von Timo Kleger und dürfen nicht ohne meine Erlaubnis verwendet werden."
-         data-en="All images are the property of Timo Kleger and may not be used without my permission.">
-        Alle Bilder sind Eigentum von Timo Kleger und dürfen nicht ohne meine Erlaubnis verwendet werden.
-      </p>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="../../components/nav.js" defer></script>
-  <script src="../../components/sidebar.js" defer></script>
   <script src="../../language-toggle.js" defer></script>
+  <script src="../../components/nav.js" defer></script>
   <script src="../../weather.js" defer></script>
-  <script type="module" src="../../weather-timeline.js" defer></script>
-
+  <script type="module" src="../../weather-timeline.js"></script>
   <script>
-    // Initialize nav and sidebar on page load
-    document.addEventListener('DOMContentLoaded', () => {
-      renderNav('weather', '../../');
-      renderSidebar('../../');
-
-      if (typeof applyLanguage === 'function') {
-        const savedLang = localStorage.getItem('language') || 'de';
-        applyLanguage(savedLang);
-      }
-    });
+    document.addEventListener('DOMContentLoaded', () => renderNav('weather', '../../'));
   </script>
 </body>
 </html>
