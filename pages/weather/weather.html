@@ -45,61 +45,80 @@
           </h1>
         </section>
 
-        <!-- Period Selector -->
-        <form class="period-selector" onsubmit="return changePeriod(this)">
-          <label class="period-option" for="day_form">
-            <input type="radio" id="day_form" name="period" value="day" />
-            <span data-de="Tag" data-en="Day">Tag</span>
-          </label>
-          <label class="period-option" for="week_form">
-            <input type="radio" id="week_form" name="period" value="week" checked />
-            <span data-de="Woche" data-en="Week">Woche</span>
-          </label>
-          <label class="period-option" for="month_form">
-            <input type="radio" id="month_form" name="period" value="month" />
-            <span data-de="Monat" data-en="Month">Monat</span>
-          </label>
-          <label class="period-option" for="year_form">
-            <input type="radio" id="year_form" name="period" value="year" />
-            <span data-de="Jahr" data-en="Year">Jahr</span>
-          </label>
-          <input
-            type="submit"
-            class="btn btn-ghost period-apply"
-            value="Übernehmen"
-            data-value-de="Übernehmen"
-            data-value-en="Apply"
-          />
-        </form>
-
-        <!-- Current Measurements -->
+        <!-- Current weather (Grafana shared dashboard) -->
         <section class="measurements-section">
           <h2 class="section-heading" data-de="Aktuelle Messwerte" data-en="Current Measurements">Aktuelle Messwerte</h2>
-          <div class="grafana-grid">
-            <object class="grafana-iframe" id="current_grafana_temp"
-                data="https://wetter.timokleger.com/d-solo/adk6z49/wetter?orgId=1&refresh=30s&from=now-24h&to=now&timezone=browser&theme=light&panelId=panel-11&__feature.dashboardSceneSolo=true" style="width:100%; max-width:2000px; max-height:100px;" frameborder="0"></object>
-            <object class="grafana-iframe" id="current_grafana_hum"
-                data="https://wetter.timokleger.com/d-solo/adk6z49/wetter?orgId=1&refresh=30s&from=now-24h&to=now&timezone=browser&theme=light&panelId=panel-13&__feature.dashboardSceneSolo=true" style="width:100%; max-width:2000px; max-height:100px;" frameborder="0"></object>
-            <object class="grafana-iframe" id="current_grafana_wind"
-                data="https://wetter.timokleger.com/d-solo/adk6z49/wetter?orgId=1&refresh=30s&from=now-24h&to=now&timezone=browser&theme=light&panelId=panel-12&__feature.dashboardSceneSolo=true" style="width:100%; max-width:2000px; max-height:100px;" frameborder="0"></object>
-            <object class="grafana-iframe" id="current_grafana_rain"
-                data="https://wetter.timokleger.com/d-solo/adk6z49/wetter?orgId=1&refresh=30s&from=now-24h&to=now&timezone=browser&theme=light&panelId=panel-15&__feature.dashboardSceneSolo=true" style="width:100%; max-width:2000px; max-height:100px;" frameborder="0"></object>
+
+          <div class="period-selector" role="radiogroup" aria-label="Zeitraum">
+            <label class="period-option">
+              <input type="radio" name="period" value="day" />
+              <span data-de="Tag" data-en="Day">Tag</span>
+            </label>
+            <label class="period-option">
+              <input type="radio" name="period" value="week" checked />
+              <span data-de="Woche" data-en="Week">Woche</span>
+            </label>
+            <label class="period-option">
+              <input type="radio" name="period" value="month" />
+              <span data-de="Monat" data-en="Month">Monat</span>
+            </label>
+            <label class="period-option">
+              <input type="radio" name="period" value="year" />
+              <span data-de="Jahr" data-en="Year">Jahr</span>
+            </label>
           </div>
+
+          <iframe class="grafana-iframe grafana-iframe--weather" id="weatherDashboard"
+                  title="Wetterdaten Niederhelfenschwil" loading="lazy"
+                  referrerpolicy="no-referrer"></iframe>
         </section>
 
-        <!-- Historical Measurements -->
-        <section class="measurements-section">
-          <h2 class="section-heading" data-de="Historische Messwerte" data-en="Historical Measurements">Historische Messwerte</h2>
-          <div class="grafana-graphs">
-            <object class="grafana-iframe" id="temperatur_grafana"
-                data="https://wetter.timokleger.com/d-solo/adk6z49/wetter?orgId=1&refresh=30s&from=now-7d&to=now&timezone=browser&theme=light&panelId=panel-1&__feature.dashboardSceneSolo=true" style="width:100%; max-width:2000px; height:500px;" frameborder="0"></object>
-            <object class="grafana-iframe" id="wind_grafana"
-                data="https://wetter.timokleger.com/d-solo/adk6z49/wetter?orgId=1&refresh=30s&from=now-7d&to=now&timezone=browser&theme=light&panelId=panel-7&__feature.dashboardSceneSolo=true" style="width:100%; max-width:2000px; height:500px;" frameborder="0"></object>
-            <object class="grafana-iframe" id="rain_grafana"
-                data="https://wetter.timokleger.com/d-solo/adk6z49/wetter?orgId=1&refresh=30s&from=now-7d&to=now&timezone=browser&theme=light&panelId=panel-3&__feature.dashboardSceneSolo=true" style="width:100%; max-width:2000px; height:500px;" frameborder="0"></object>
-            <object class="grafana-iframe" id="pressure_grafana"
-                data="https://wetter.timokleger.com/d-solo/adk6z49/wetter?orgId=1&refresh=30s&from=now-7d&to=now&timezone=browser&theme=light&panelId=panel-2&__feature.dashboardSceneSolo=true" style="width:100%; max-width:2000px; height:500px;" frameborder="0"></object>
+        <!-- Climate diagram (Grafana shared dashboard) -->
+        <section class="measurements-section" id="klima">
+          <h2 class="section-heading" data-de="Klimadiagramm Niederhelfenschwil" data-en="Climate Chart Niederhelfenschwil">Klimadiagramm Niederhelfenschwil</h2>
+          <p class="section-intro"
+             data-de="Mittlere Temperatur und Niederschlag pro Monat über eine wählbare Referenzperiode. Das Band zeigt das mittlere Tagesminimum und Tagesmaximum, die Kreise und Striche die letzten zwölf Monate. Es zählen nur vollständig gemessene Monate. Zeiten mit defektem Regenmesser (Juni bis November 2024 und Sommer bis 13.12.2025) sind beim Niederschlag ausgeklammert."
+             data-en="Mean temperature and precipitation per month over a selectable reference period. The band shows the mean daily minimum and maximum, the circles and dashes the last twelve months. Only fully measured months count. Periods with a faulty rain gauge (June to November 2024 and summer until 13.12.2025) are left out of the precipitation.">
+            Mittlere Temperatur und Niederschlag pro Monat über eine wählbare Referenzperiode. Das Band zeigt das mittlere Tagesminimum und Tagesmaximum, die Kreise und Striche die letzten zwölf Monate. Es zählen nur vollständig gemessene Monate. Zeiten mit defektem Regenmesser (Juni bis November 2024 und Sommer bis 13.12.2025) sind beim Niederschlag ausgeklammert.
+          </p>
+
+          <div class="period-selector climate-period">
+            <label class="climate-field">
+              <span data-de="Von" data-en="From">Von</span>
+              <select id="climateFrom"></select>
+            </label>
+            <label class="climate-field">
+              <span data-de="Bis" data-en="To">Bis</span>
+              <select id="climateTo"></select>
+            </label>
+            <button type="button" class="btn btn-ghost period-apply" id="climateAll"
+                    data-de="Ganze Messreihe" data-en="Full record">Ganze Messreihe</button>
           </div>
+          <p class="climate-note"
+             data-de="Die Station misst seit Dezember 2013. Klassische 30-jährige Normperioden (z. B. 1991–2020) sind deshalb noch nicht möglich, die Referenzperiode ist vorerst die ganze Messreihe."
+             data-en="The station has been measuring since December 2013, so classic 30-year normal periods (e.g. 1991–2020) are not possible yet. For now the reference period is the full record.">
+            Die Station misst seit Dezember 2013. Klassische 30-jährige Normperioden (z. B. 1991–2020) sind deshalb noch nicht möglich, die Referenzperiode ist vorerst die ganze Messreihe.
+          </p>
+
+          <iframe class="grafana-iframe grafana-iframe--climate" id="climateDashboard"
+                  title="Klimadiagramm Niederhelfenschwil" loading="lazy"
+                  referrerpolicy="no-referrer"></iframe>
+
+          <h3 class="sub-heading" data-de="Ein Jahr im Vergleich" data-en="One year compared">Ein Jahr im Vergleich</h3>
+          <p class="section-intro"
+             data-de="Jeder Balken reicht vom Tiefst- zum Höchstwert eines Tages. Das dunkle Band zeigt die normalen Werte, die Punkte die Rekorde pro Kalendertag seit 2014. Grosse Punkte markieren Tage, an denen das gewählte Jahr den Rekord hält."
+             data-en="Each bar runs from the lowest to the highest temperature of a day. The dark band shows the normal values, the dots the records per calendar day since 2014. Large dots mark days on which the selected year holds the record.">
+            Jeder Balken reicht vom Tiefst- zum Höchstwert eines Tages. Das dunkle Band zeigt die normalen Werte, die Punkte die Rekorde pro Kalendertag seit 2014. Grosse Punkte markieren Tage, an denen das gewählte Jahr den Rekord hält.
+          </p>
+          <div class="period-selector climate-period">
+            <label class="climate-field">
+              <span data-de="Jahr" data-en="Year">Jahr</span>
+              <select id="climateYear"></select>
+            </label>
+          </div>
+          <iframe class="grafana-iframe grafana-iframe--year" id="climateYearDashboard"
+                  title="Klima Jahresverlauf Niederhelfenschwil" loading="lazy"
+                  referrerpolicy="no-referrer"></iframe>
         </section>
 
         <!-- Weather Station Timeline -->

@@ -156,9 +156,65 @@ body {
 }
 
 .grafana-iframe {
+  display: block;
+  width: 100%;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   background: white;
+}
+
+/* Heights follow the panel layout of the shared dashboards (Grafana stacks panels below 769 px) */
+.grafana-iframe--weather {
+  height: 1700px;
+}
+
+.grafana-iframe--climate {
+  height: 1250px;
+  margin-bottom: 3rem;
+}
+
+.grafana-iframe--year {
+  height: 1210px;
+}
+
+.sub-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.section-intro {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  max-width: 70ch;
+}
+
+.climate-period {
+  margin-bottom: 0.75rem;
+}
+
+.climate-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.climate-field select {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+}
+
+.climate-note {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
 }
 
 /* ============================================
@@ -397,6 +453,23 @@ body {
 
   .grafana-graphs {
     gap: 1.5rem;
+  }
+
+  .grafana-iframe--weather {
+    height: 2030px;
+  }
+
+  .grafana-iframe--climate {
+    height: 1300px;
+  }
+
+  .grafana-iframe--year {
+    height: 1260px;
+  }
+
+  .climate-field {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
