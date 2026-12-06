@@ -3,14 +3,14 @@
 /* Grafana shared dashboards: the iframe cannot size itself, so each gets a fixed height
    that fits its panels (desktop / phone). */
 .grafana-iframe { display: block; width: 100%; border: 0; }
-.grafana-iframe--weather { height: 1700px; }
-.grafana-iframe--climate { height: 1250px; }
-.grafana-iframe--year    { height: 1210px; }
+.grafana-iframe--weather { height: 1660px; }
+.grafana-iframe--climate { height: 1205px; }
+.grafana-iframe--year    { height: 1165px; }
 
 @media (max-width: 768px) {
-  .grafana-iframe--weather { height: 2030px; }
-  .grafana-iframe--climate { height: 1300px; }
-  .grafana-iframe--year    { height: 1260px; }
+  .grafana-iframe--weather { height: 1995px; }
+  .grafana-iframe--climate { height: 1265px; }
+  .grafana-iframe--year    { height: 1225px; }
 }
 
 #klima .small { margin-top: 12px; }

@@ -1,24 +1,23 @@
 // Weather page: embeds three Grafana dashboards that are shared externally ("public dashboards").
 // Visitors see only the saved panels; Grafana runs only the queries stored in the dashboard.
 // The period is passed in the URL (from/to), which works because time selection is enabled
-// on all three shared dashboards.
+// on all three shared dashboards. The current-values dashboard starts at the last 7 days;
+// visitors change the range with Grafana's own time picker.
 
 const GRAFANA = 'https://wetter.timokleger.com/public-dashboards/';
 const WEATHER_DASHBOARD = GRAFANA + 'fd8b5e6239a04f3d9c3bb68a7d4ffd36';  // "Wetter Niederhelfenschwil"
 const CLIMATE_DASHBOARD = GRAFANA + 'a65092b8e40d405cb0cf89ebae18f52b';  // "Klima Niederhelfenschwil"
 const YEAR_DASHBOARD = GRAFANA + '120959cadac343e99d461146c42c4da8';     // "Klima Jahresverlauf"
 
-const WEATHER_PERIODS = { day: 'now-24h', week: 'now-7d', month: 'now-30d', year: 'now-1y' };
 const CLIMATE_FIRST_YEAR = 2014;  // first complete year of the station (installed 07.12.2013)
 
 // the dashboards follow the site's light/dark mode
 const THEME = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
-function setWeatherPeriod(period) {
+function initWeatherDashboard() {
   const frame = document.getElementById('weatherDashboard');
   if (!frame) return;
-  const from = WEATHER_PERIODS[period] || WEATHER_PERIODS.week;
-  frame.src = `${WEATHER_DASHBOARD}?from=${from}&to=now&timezone=browser&theme=${THEME}`;
+  frame.src = `${WEATHER_DASHBOARD}?from=now-7d&to=now&timezone=browser&theme=${THEME}`;
 }
 
 // Reference period from the start of year `from` to the end of year `to` (UTC, only complete
@@ -78,10 +77,6 @@ function initClimateSelectors() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('input[name="period"]').forEach(radio => {
-    radio.addEventListener('change', () => setWeatherPeriod(radio.value));
-  });
-  const checked = document.querySelector('input[name="period"]:checked');
-  setWeatherPeriod(checked ? checked.value : 'week');
+  initWeatherDashboard();
   initClimateSelectors();
 });
