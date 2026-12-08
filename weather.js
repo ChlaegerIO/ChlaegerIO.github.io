@@ -2,7 +2,8 @@
 // Visitors see only the saved panels; Grafana runs only the queries stored in the dashboard.
 // The period is passed in the URL (from/to), which works because time selection is enabled
 // on all three shared dashboards. The current-values dashboard starts at the last 7 days;
-// visitors change the range with Grafana's own time picker.
+// visitors change the range with Grafana's own time picker. It reloads its data every minute
+// (refresh=1m); the refresh button is hidden by nginx on the Grafana side.
 
 const GRAFANA = 'https://wetter.timokleger.com/public-dashboards/';
 const WEATHER_DASHBOARD = GRAFANA + 'fd8b5e6239a04f3d9c3bb68a7d4ffd36';  // "Wetter Niederhelfenschwil"
@@ -17,7 +18,7 @@ const THEME = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'lig
 function initWeatherDashboard() {
   const frame = document.getElementById('weatherDashboard');
   if (!frame) return;
-  frame.src = `${WEATHER_DASHBOARD}?from=now-7d&to=now&timezone=browser&theme=${THEME}`;
+  frame.src = `${WEATHER_DASHBOARD}?from=now-7d&to=now&timezone=browser&refresh=1m&theme=${THEME}`;
 }
 
 // Reference period from the start of year `from` to the end of year `to` (UTC, only complete
