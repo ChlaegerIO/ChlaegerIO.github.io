@@ -38,7 +38,13 @@ function renderNav(activePage, basePath) {
           </button>
           <ul class="topbar__nav" id="siteNav">
             ${items}
-            <li><button id="languageToggle" class="lang-toggle" onclick="toggleLanguage()" title="Switch to English"><span data-lang="de">DE</span> / <span data-lang="en">EN</span></button></li>
+            <li class="topbar__tools">
+              <button id="languageToggle" class="lang-toggle" onclick="toggleLanguage()" title="Switch to English"><span data-lang="de">DE</span> / <span data-lang="en">EN</span></button>
+              <button id="themeToggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Design wechseln">
+                <svg class="theme-toggle__moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg>
+                <svg class="theme-toggle__sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg>
+              </button>
+            </li>
           </ul>
         </div>
       </header>`;
@@ -67,4 +73,5 @@ function renderNav(activePage, basePath) {
   if (typeof applyLanguage === 'function') {
     applyLanguage(localStorage.getItem('language') || 'de');
   }
+  if (typeof syncThemeToggle === 'function') syncThemeToggle();
 }

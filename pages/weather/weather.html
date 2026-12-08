@@ -8,6 +8,7 @@
   <title data-de="Wetter · Timo Kleger" data-en="Weather · Timo Kleger">Wetter · Timo Kleger</title>
   <link rel="icon" type="image/png" href="../../images/Logo_ohneSchrift.png" />
   <link rel="stylesheet" href="../../library/ui/theme.css" />
+  <script src="../../library/ui/theme-toggle.js"></script>
   <link rel="stylesheet" href="../../library/timeline/timeline-core.css" />
   <link rel="stylesheet" href="../../library/timeline/timeline-horizontal.css" />
   <link rel="stylesheet" href="weather.css" />
@@ -31,7 +32,7 @@
       <h2 data-de="Aktuelle Messwerte" data-en="Current measurements">Aktuelle Messwerte</h2>
       <div class="chart-frame">
         <iframe class="grafana-iframe grafana-iframe--weather" id="weatherDashboard"
-                title="Wetterdaten Niederhelfenschwil" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                title="Wetterdaten Niederhelfenschwil" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe>
       </div>
     </section>
 
@@ -50,7 +51,7 @@
       </div>
       <div class="chart-frame">
         <iframe class="grafana-iframe grafana-iframe--climate" id="climateDashboard"
-                title="Klimadiagramm Niederhelfenschwil" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                title="Klimadiagramm Niederhelfenschwil" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe>
       </div>
       <p class="small"
              data-de="Die Station misst seit Dezember 2013. Klassische 30-jährige Normperioden (z. B. 1991–2020) sind deshalb noch nicht möglich, die Referenzperiode ist vorerst die ganze Messreihe."
@@ -68,7 +69,7 @@
       </div>
       <div class="chart-frame">
         <iframe class="grafana-iframe grafana-iframe--year" id="climateYearDashboard"
-                title="Klima Jahresverlauf Niederhelfenschwil" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                title="Klima Jahresverlauf Niederhelfenschwil" loading="lazy" referrerpolicy="no-referrer" scrolling="no"></iframe>
       </div>
     </section>
 

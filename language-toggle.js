@@ -46,6 +46,9 @@ function toggleLanguage() {
 function applyLanguage(language) {
     currentLanguage = language;
 
+    // the dark mode button's label follows the language
+    if (typeof syncThemeToggle === 'function') syncThemeToggle();
+
     // Highlight the active language in the top bar toggle ("DE / EN")
     document.querySelectorAll('#languageToggle [data-lang]').forEach(span => {
         span.setAttribute('aria-current', span.dataset.lang === language ? 'true' : 'false');

@@ -1,16 +1,18 @@
 /* Weather page: only what theme.css does not cover. */
 
 /* Grafana shared dashboards: the iframe cannot size itself, so each gets a fixed height
-   that fits its panels (desktop / phone). */
-.grafana-iframe { display: block; width: 100%; border: 0; }
-.grafana-iframe--weather { height: 1736px; }
-.grafana-iframe--climate { height: 1205px; }
-.grafana-iframe--year    { height: 1165px; }
+   that fits its panels (desktop / phone), measured at iframe widths 1014 px and 341 px plus
+   24 px headroom. The iframes do not scroll (scrolling="no", overflow hidden): the page scrolls.
+   After adding or removing panels, measure again. */
+.grafana-iframe { display: block; width: 100%; border: 0; overflow: hidden; }
+.grafana-iframe--weather { height: 1760px; }
+.grafana-iframe--climate { height: 1244px; }
+.grafana-iframe--year    { height: 1206px; }
 
 @media (max-width: 768px) {
-  .grafana-iframe--weather { height: 2148px; }
-  .grafana-iframe--climate { height: 1265px; }
-  .grafana-iframe--year    { height: 1225px; }
+  .grafana-iframe--weather { height: 2172px; }
+  .grafana-iframe--climate { height: 1288px; }
+  .grafana-iframe--year    { height: 1250px; }
 }
 
 #klima .small { margin-top: 12px; }

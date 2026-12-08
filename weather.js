@@ -12,13 +12,14 @@ const YEAR_DASHBOARD = GRAFANA + '120959cadac343e99d461146c42c4da8';     // "Kli
 
 const CLIMATE_FIRST_YEAR = 2014;  // first complete year of the station (installed 07.12.2013)
 
-// the dashboards follow the site's light/dark mode
-const THEME = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+// the dashboards follow the site's light/dark mode (button in the top bar, library/ui/theme-toggle.js)
+const theme = () => (typeof currentTheme === 'function' ? currentTheme()
+  : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
 function initWeatherDashboard() {
   const frame = document.getElementById('weatherDashboard');
   if (!frame) return;
-  frame.src = `${WEATHER_DASHBOARD}?from=now-7d&to=now&timezone=browser&refresh=1m&theme=${THEME}`;
+  frame.src = `${WEATHER_DASHBOARD}?from=now-7d&to=now&timezone=browser&refresh=1m&theme=${theme()}`;
 }
 
 // Reference period from the start of year `from` to the end of year `to` (UTC, only complete
@@ -29,14 +30,14 @@ function setClimatePeriod(from, to) {
   if (from > to) [from, to] = [to, from];
   const start = Date.UTC(from, 0, 1);
   const end = to >= new Date().getFullYear() ? Date.now() : Date.UTC(to + 1, 0, 1);
-  frame.src = `${CLIMATE_DASHBOARD}?from=${start}&to=${end}&timezone=utc&theme=${THEME}`;
+  frame.src = `${CLIMATE_DASHBOARD}?from=${start}&to=${end}&timezone=utc&theme=${theme()}`;
 }
 
 // The year dashboard uses its time range as the selected year.
 function setClimateYear(year) {
   const frame = document.getElementById('climateYearDashboard');
   if (!frame) return;
-  frame.src = `${YEAR_DASHBOARD}?from=${Date.UTC(year, 0, 1)}&to=${Date.UTC(year + 1, 0, 1)}&timezone=utc&theme=${THEME}`;
+  frame.src = `${YEAR_DASHBOARD}?from=${Date.UTC(year, 0, 1)}&to=${Date.UTC(year + 1, 0, 1)}&timezone=utc&theme=${theme()}`;
 }
 
 function initClimateSelectors() {
@@ -80,4 +81,13 @@ function initClimateSelectors() {
 document.addEventListener('DOMContentLoaded', () => {
   initWeatherDashboard();
   initClimateSelectors();
+});
+
+// theme switched: reload the dashboards in the new theme, keeping the selected periods
+document.addEventListener('themechange', () => {
+  initWeatherDashboard();
+  for (const id of ['climateFrom', 'climateYear']) {
+    const select = document.getElementById(id);
+    if (select) select.dispatchEvent(new Event('change'));
+  }
 });
